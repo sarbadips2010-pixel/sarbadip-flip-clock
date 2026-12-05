@@ -1,9 +1,8 @@
-# Sarbadip Flip Clock — Version 7.0
+# Sarbadip Flip Clock — Version 8.0
 
-V7.0 retains the V6.0 features and adds:
-- Digital and animated Flip display styles shared by the main clock, stopwatch, focus session timer, countdown timer, and compact dashboard timers. Analog remains available for the main clock; timer displays use the selected Digital or Flip style.
-- Completed focus sessions are recorded with completion date/time and focused duration. A running total is shown, and records are saved locally in the browser.
-- Focus history can be cleared from the Study section.
+V8.0 retains the V6.0 features and adds:
+- The main clock now uses the same high-contrast animated Flip card renderer as the stopwatch, focus timer, countdown timer, and compact displays. The selected Digital or Flip mode is shared across all these displays; Analog remains available for the main clock.
+- Focus history now shows each completed session date, start time (when available), completion time, planned duration, actual focused duration, total focused time, completed-session count, and average session duration. Records remain saved locally and can be cleared from the Study section.
 
 Existing features retained: calendar events by date, 12/24-hour clock with AM/PM, show/hide seconds, analog clock, seven colour themes plus custom accent colour, stopwatch, focus/break timer, alarm, countdown, to-do list, notes, logo, creator footer, and offline PWA support.
 
