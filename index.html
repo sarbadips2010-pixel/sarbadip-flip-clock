@@ -55,7 +55,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--
     <section class="panel tool" id="alarm">
       <div class="tool-head"><h2>Alarm</h2><span class="muted">Set a reminder time</span></div>
       <div class="row"><input class="field" type="time" id="alarmTime"><button class="primary" id="addAlarm">Add alarm</button></div>
-      <p class="hint">Keep this tab open. Your browser may ask for permission before playing an alert sound.</p><ul class="list" id="alarmList"></ul>
+      <p class="hint">Keep this tab open for alarms to work. When an alarm rings, use Stop alarm to silence it.</p><div class="actions" style="margin:12px 0"><button id="stopAlarmSound" class="primary" disabled>Stop alarm sound</button></div><ul class="list" id="alarmList"></ul>
     </section>
     <section class="panel tool" id="timer">
       <div class="tool-head"><h2>Countdown timer</h2><span class="muted">A quick reset for your day</span></div>
@@ -112,9 +112,55 @@ function toggleCount(){if(countRun){countRun=false;clearInterval(countInt);$('co
 function resetCount(){countRun=false;clearInterval(countInt);countRemain=countM*60;$('countToggle').textContent='Start';drawCount();}
 $('countToggle').onclick=toggleCount;$('countReset').onclick=resetCount;$('countMinus').onclick=()=>{countM=Math.max(1,countM-1);resetCount();};$('countPlus').onclick=()=>{countM=Math.min(180,countM+1);resetCount();};document.querySelectorAll('.quick').forEach(b=>b.onclick=()=>{countM=+b.dataset.min;resetCount();});drawCount();
 function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.value=.12;o.start();o.stop(c.currentTime+.35);}catch(e){}}
-let alarms=[];function renderAlarms(){$('alarmList').innerHTML='';alarms.forEach((a,i)=>{const li=document.createElement('li'),s=document.createElement('span'),btn=document.createElement('button');s.textContent=a.time+(a.fired?' · Done':' · Active');btn.textContent='Remove';btn.className='icon-btn';btn.onclick=()=>{alarms.splice(i,1);renderAlarms();};li.append(s,btn);$('alarmList').append(li);});}
-$('addAlarm').onclick=()=>{let t=$('alarmTime').value;if(!t)return;alarms.push({time:t,fired:false});renderAlarms();};
-setInterval(()=>{const now=new Date(),t=`${pad(now.getHours())}:${pad(now.getMinutes())}`;alarms.forEach(a=>{if(a.time===t&&!a.fired){a.fired=true;beep();renderAlarms();}});},15000);
+let alarms=[], alarmAudioContext=null, alarmNodes=[], alarmLoop=null, alarmStopTimeout=null;
+function stopAlarmSound(){
+  if(alarmLoop){clearInterval(alarmLoop);alarmLoop=null;}
+  if(alarmStopTimeout){clearTimeout(alarmStopTimeout);alarmStopTimeout=null;}
+  alarmNodes.forEach(node=>{try{node.osc.stop();}catch(e){}});
+  alarmNodes=[];
+  if($('stopAlarmSound')) $('stopAlarmSound').disabled=true;
+}
+function playAlarmPattern(){
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;
+    if(!C)return;
+    if(!alarmAudioContext) alarmAudioContext=new C();
+    if(alarmAudioContext.state==='suspended') alarmAudioContext.resume();
+    const now=alarmAudioContext.currentTime;
+    // Classic twin-bell style: alternating bright pitches with short repeated strikes.
+    const strikes=[0,.24,.48,.88,1.12,1.36];
+    strikes.forEach((offset,index)=>{
+      const base=index<3?790:990;
+      // Two partials make the tone more bell-like than a plain electronic beep.
+      [[base,0.095,'square'],[base*2.01,0.035,'sine'],[base*2.72,0.018,'triangle']].forEach(([freq,level,wave])=>{
+        const osc=alarmAudioContext.createOscillator();
+        const gain=alarmAudioContext.createGain();
+        const start=now+offset;
+        osc.type=wave;
+        osc.frequency.setValueAtTime(freq,start);
+        gain.gain.setValueAtTime(0,start);
+        gain.gain.linearRampToValueAtTime(level,start+0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001,start+0.19);
+        osc.connect(gain);
+        gain.connect(alarmAudioContext.destination);
+        osc.start(start);
+        osc.stop(start+0.205);
+        alarmNodes.push({osc,gain});
+      });
+    });
+  }catch(e){}
+}
+function startAlarmSound(){
+  stopAlarmSound();
+  $('stopAlarmSound').disabled=false;
+  playAlarmPattern();
+  alarmLoop=setInterval(playAlarmPattern,1500);
+  alarmStopTimeout=setTimeout(stopAlarmSound,60000);
+}
+$('stopAlarmSound').onclick=stopAlarmSound;
+function renderAlarms(){$('alarmList').innerHTML='';alarms.forEach((a,i)=>{const li=document.createElement('li'),s=document.createElement('span'),btn=document.createElement('button');s.textContent=a.time+(a.fired?' · Rang':' · Active');btn.textContent='Remove';btn.className='icon-btn';btn.onclick=()=>{alarms.splice(i,1);renderAlarms();};li.append(s,btn);$('alarmList').append(li);});}
+$('addAlarm').onclick=()=>{let t=$('alarmTime').value;if(!t)return;try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!alarmAudioContext)alarmAudioContext=new C();if(alarmAudioContext&&alarmAudioContext.state==='suspended')alarmAudioContext.resume();}catch(e){}alarms.push({time:t,fired:false});renderAlarms();};
+setInterval(()=>{const now=new Date(),t=`${pad(now.getHours())}:${pad(now.getMinutes())}`;alarms.forEach(a=>{if(a.time===t&&!a.fired){a.fired=true;startAlarmSound();renderAlarms();}});},1000);
 let calDate=new Date();function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});const g=$('calendarGrid');g.innerHTML='';['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(x=>{let d=document.createElement('div');d.className='dayname';d.textContent=x;g.append(d);});for(let i=0;i<first;i++)g.append(document.createElement('div'));for(let n=1;n<=days;n++){let d=document.createElement('div');d.textContent=n;if(n===new Date().getDate()&&m===new Date().getMonth()&&y===new Date().getFullYear())d.className='today';g.append(d);}}
 $('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar();};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar();};renderCalendar();
 let todos=JSON.parse(localStorage.getItem('sarbadipTodos')||'[]');function renderTodos(){const ul=$('todoList');ul.innerHTML='';todos.forEach((t,i)=>{const li=document.createElement('li');if(t.done)li.className='done';const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{todos[i].done=cb.checked;saveTodos();};const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.textContent='×';del.className='icon-btn';del.setAttribute('aria-label','Delete task');del.onclick=()=>{todos.splice(i,1);saveTodos();};li.append(cb,span,del);ul.append(li);});}
