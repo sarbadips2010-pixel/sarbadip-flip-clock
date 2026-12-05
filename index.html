@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0d10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Flip Clock — Made By Sarbadip</title>
 <style>
 :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--text:#f3f4f6;--muted:#9298a5;--line:#292d36;--accent:#b8f36b;--accentText:#11150b;--radius:20px}
@@ -86,6 +88,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--
   <footer class="footer">Made By <strong>Sarbadip</strong></footer>
 </div>
 <script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err))); }
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 let is24=false,showSeconds=true;

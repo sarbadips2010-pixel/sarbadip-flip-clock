@@ -1,25 +1,12 @@
 # Sarbadip Flip Clock
 
-A responsive, single-page flip-clock-inspired dashboard.
+A single-page clock and productivity toolkit. Includes a Progressive Web App manifest and service worker for offline use after the first successful online visit.
 
-## Included
-- Live local clock and date (12/24-hour setting, optional seconds)
-- Stopwatch
-- Focus/break study timer
-- Alarm reminders (keep the browser tab open)
-- Countdown timer with quick presets
-- Monthly calendar
-- To-do list
-- Notes saved in the current browser
-- Footer credit: **Made By Sarbadip**
+## Deploy on GitHub Pages
+Upload **all four files** (`index.html`, `sw.js`, `manifest.webmanifest`, and `icon.svg`) to the repository root, then wait for GitHub Pages to publish. Open the site online once so the service worker can cache the app.
 
-## Preview locally
-Open `index.html` in a modern browser.
+## Install on Windows (Chrome or Edge)
+Open the published website, then use the browser's install icon in the address bar or menu → **Install page as app**.
 
-## Publish it
-This is a static website; no server or build step is needed. Upload `index.html` to any static website hosting provider and use the public URL it gives you.
-
-## Notes
-- To-do items and notes are stored locally in the browser using localStorage. They do not sync between devices.
-- Alarms and timers work while the page is open. Browser/device settings may affect sound.
-- The layout is an original recreation inspired by the public-facing feature list, not a pixel-perfect copy of the source website.
+## Offline notes
+The app shell and its built-in features work offline after caching. Browser alarms require the app/page to remain open and the device to be awake; a web app cannot guarantee an alarm while the browser is closed or the computer is asleep. Notes and tasks are stored locally in that browser on that device.
