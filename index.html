@@ -6,23 +6,61 @@
 <meta name="theme-color" content="#0c0d10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Flip Clock — Made By Sarbadip</title>
+<title>Sarbadip Flip Clock — Made By Sarbadip Samanta</title>
 <style>
 :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--text:#f3f4f6;--muted:#9298a5;--line:#292d36;--accent:#b8f36b;--accentText:#11150b;--radius:20px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#252b31 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;transition:.15s}button:hover{border-color:#59616e;transform:translateY(-1px)}button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:700}button.ghost{background:transparent}.wrap{max-width:1080px;margin:auto;padding:28px 22px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#dce3d7}.weather{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,rgba(28,31,38,.96),rgba(19,21,26,.96));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 16px 50px #0003}.clock-panel{min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}.clock{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-variant-numeric:tabular-nums}.digit{font-size:clamp(62px,11vw,116px);font-weight:800;letter-spacing:-.07em;line-height:1;background:linear-gradient(180deg,#fff 0%,#c9ced6 100%);color:transparent;background-clip:text}.colon{font-size:clamp(48px,8vw,82px);color:#707784;margin-top:-10px}.date{color:var(--muted);font-size:14px}.side{display:flex;flex-direction:column;gap:18px}.side .panel{flex:1}.panel h2{font-size:15px;margin:0 0 14px;letter-spacing:.02em}.muted{color:var(--muted)}.big-number{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.05em;margin:8px 0 14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 16px;margin:24px 0 0;scrollbar-width:thin}.tabs button{white-space:nowrap;font-size:13px;padding:9px 13px}.tabs button.active{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:750}.tool{display:none;min-height:250px}.tool.active{display:block}.tool-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.tool-head h2{font-size:18px;margin:0}.center{text-align:center}.timer-display{font-size:clamp(54px,9vw,84px);font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:14px 0}.subline{color:var(--muted);font-size:13px}.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.setting-row{display:flex;align-items:center;justify-content:center;gap:22px;margin:16px 0}.setting-row strong{display:block;font-size:24px}.setting-row button{padding:5px 12px}.field{width:100%;background:#0f1115;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;outline:none}.field:focus{border-color:var(--accent)}.row{display:flex;gap:8px}.row .field{min-width:0}.list{list-style:none;padding:0;margin:14px 0 0}.list li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}.list li span{flex:1;min-width:0;overflow-wrap:anywhere}.list li.done span{text-decoration:line-through;color:var(--muted)}.list small{color:var(--muted)}.icon-btn{padding:5px 9px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar-grid div{text-align:center;padding:8px 2px;border-radius:9px;font-size:13px}.calendar-grid .dayname{color:var(--muted);font-size:11px}.calendar-grid .today{background:var(--accent);color:var(--accentText);font-weight:800}.note{min-height:160px;resize:vertical}.footer{text-align:center;color:#7f8793;font-size:12px;padding:28px 0 4px}.footer strong{color:#dce3d7;font-weight:650}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);margin-top:12px}
+
+:root{--accent:#a78bfa;--accentText:#130d20;--bg:#090b14;--panel:#131827;--panel2:#1c2538;--line:#2a3550;--radius:24px}
+body{background:radial-gradient(ellipse at 12% 0%,#25234a 0%,transparent 42%),radial-gradient(ellipse at 90% 18%,#153c48 0%,transparent 36%),var(--bg)}
+.wrap{max-width:1180px;padding-top:24px}
+.top{padding:14px 18px;border:1px solid #ffffff18;border-radius:22px;background:#ffffff08;backdrop-filter:blur(16px);margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:13px;font-size:16px;letter-spacing:.12em}
+.brand img{width:52px;height:52px;filter:drop-shadow(0 5px 14px #0008)}
+.brand-copy{display:flex;flex-direction:column;gap:1px}
+.brand-copy small{font-size:10px;letter-spacing:.22em;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#ffffff0d,#ffffff04),var(--panel);border-color:#ffffff18;box-shadow:0 18px 60px #0004;backdrop-filter:blur(14px)}
+.clock-panel{min-height:350px;position:relative;overflow:hidden}
+.clock-panel:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--accent);filter:blur(110px);opacity:.12;pointer-events:none}
+.clock{position:relative;z-index:1}
+.clock-mode{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
+.clock-mode button,.theme-swatch{font-size:12px;padding:7px 11px}
+.clock-mode button.active{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:800}
+.ampm{font-size:clamp(15px,2.5vw,22px);font-weight:800;color:var(--accent);letter-spacing:.08em;align-self:flex-end;margin:0 0 10px 3px}
+.clock.analog{width:230px;height:230px;border:8px solid var(--accent);border-radius:50%;margin:20px auto 12px;background:radial-gradient(circle,#202b40 0%,#111827 70%);box-shadow:0 0 0 8px #ffffff0a,0 0 45px color-mix(in srgb,var(--accent) 22%,transparent);position:relative;display:block}
+.analog .hand{position:absolute;left:50%;bottom:50%;width:4px;border-radius:8px;background:var(--text);transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)}
+.analog .hour{height:58px;width:6px}.analog .minute{height:82px}.analog .second{height:88px;width:2px;background:var(--accent)}
+.analog .hub{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%)}
+.analog .mark{position:absolute;left:50%;top:50%;font-size:13px;font-weight:800;color:var(--muted);transform:translate(-50%,-50%)}
+.flip-clock .digit{display:inline-block;padding:12px 10px;border-radius:15px;background:linear-gradient(#29344a 0 49%,#111827 50%);box-shadow:0 8px 24px #0006;border:1px solid #ffffff18;font-size:clamp(48px,9vw,94px);letter-spacing:-.05em}
+.theme-options{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.theme-swatch{display:flex;align-items:center;gap:8px}
+.theme-swatch i{width:15px;height:15px;border-radius:50%;display:inline-block;background:var(--swatch);border:1px solid #ffffff55}
+.calendar-grid .day{cursor:pointer;min-height:42px;position:relative;border:1px solid transparent}
+.calendar-grid .day:hover{border-color:var(--accent)}
+.calendar-grid .day.selected{outline:2px solid var(--accent)}
+.calendar-grid .day.has-event:after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+.event-area{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.event-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.event-item span{flex:1;overflow-wrap:anywhere}
+.footer{margin-top:24px;padding:22px 12px;border-top:1px solid #ffffff20;font-size:14px;letter-spacing:.06em;color:#b7c0d4}
+.footer strong{font-size:16px;color:var(--accent);font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+@media(max-width:600px){.brand img{width:44px;height:44px}.clock-panel{min-height:300px}.clock.analog{width:205px;height:205px}}
+
 @media(max-width:760px){.wrap{padding:18px 14px}.layout{grid-template-columns:1fr}.clock-panel{min-height:260px}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:18px}.tabs{margin-top:16px}.weather{max-width:55%;text-align:right}}
 @media(max-width:430px){.side{grid-template-columns:1fr}.top{margin-bottom:20px}.clock{gap:5px}.digit{font-size:clamp(54px,17vw,76px)}.colon{font-size:44px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><div class="brand">◷ &nbsp; FLIP CLOCK</div><div class="weather" id="weather">Your time, your pace.</div></header>
+  <header class="top"><div class="brand"><img src="icon.svg" alt="Sarbadip Flip Clock logo"><span class="brand-copy">SARBADIP FLIP CLOCK<small>TIME • FOCUS • ORGANIZE</small></span></div><div class="weather" id="weather">Your time, your pace.</div></header>
   <main>
     <section class="layout">
       <div class="panel clock-panel">
         <div class="eyebrow">Local time</div>
-        <div class="clock"><span class="digit" id="hh">00</span><span class="colon">:</span><span class="digit" id="mm">00</span><span class="colon" id="secondsColon">:</span><span class="digit" id="ss">00</span></div>
+        <div class="clock-mode" aria-label="Clock style"><button class="active" data-clock-mode="digital">Digital</button><button data-clock-mode="flip">Flip</button><button data-clock-mode="analog">Analog</button></div>
+        <div class="clock" id="clockDisplay"><span class="digit" id="hh">00</span><span class="colon">:</span><span class="digit" id="mm">00</span><span class="colon" id="secondsColon">:</span><span class="digit" id="ss">00</span><span class="ampm" id="ampm"></span></div>
         <div class="date" id="dateLine">Loading date…</div>
       </div>
       <aside class="side">
@@ -69,6 +107,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--
     <section class="panel tool" id="calendar">
       <div class="tool-head"><h2>Calendar</h2><span class="muted">This month</span></div>
       <div class="calendar-head"><button id="prevMonth">‹</button><strong id="monthTitle"></strong><button id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div>
+      <div class="event-area"><h3 id="selectedDateTitle">Events</h3><form id="eventForm" class="row"><input class="field" id="eventInput" maxlength="100" placeholder="Add an event for selected date…" required><button class="primary">Add event</button></form><ul class="list" id="eventList"></ul><p class="hint">Select a date on the calendar to view or add its events.</p></div>
     </section>
     <section class="panel tool" id="todo">
       <div class="tool-head"><h2>To-do list</h2><span class="muted">One thing at a time</span></div>
@@ -85,14 +124,20 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--
       <p class="hint">Settings and notes are saved in this browser on this device.</p>
     </section>
   </main>
-  <footer class="footer">Made By <strong>Sarbadip</strong></footer>
+  <footer class="footer">CRAFTED WITH CARE · <strong>Made By Sarbadip Samanta</strong></footer>
 </div>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err))); }
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
-let is24=false,showSeconds=true;
-function tickClock(){const d=new Date();let h=d.getHours();$('hh').textContent=pad(is24?h:(h%12||12));$('mm').textContent=pad(d.getMinutes());$('ss').textContent=pad(d.getSeconds());$('ss').classList.toggle('hidden',!showSeconds);$('secondsColon').classList.toggle('hidden',!showSeconds);$('dateLine').textContent=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+let is24=localStorage.getItem('sarbadip24')==='true',showSeconds=localStorage.getItem('sarbadipSeconds')!=='false',clockMode=localStorage.getItem('sarbadipClockMode')||'digital';
+$('format24').checked=is24;$('showSeconds').checked=showSeconds;
+function tickClock(){const d=new Date(),h=d.getHours(),displayH=is24?h:(h%12||12);$('hh').textContent=pad(displayH);$('mm').textContent=pad(d.getMinutes());$('ss').textContent=pad(d.getSeconds());$('ss').classList.toggle('hidden',!showSeconds);$('secondsColon').classList.toggle('hidden',!showSeconds);$('ampm').textContent=is24?'':(h>=12?'PM':'AM');$('dateLine').textContent=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ const root=$('clockDisplay');root.classList.toggle('analog',clockMode==='analog');root.classList.toggle('flip-clock',clockMode==='flip');
+ if(clockMode==='analog'){root.innerHTML='<span class="hand hour"></span><span class="hand minute"></span><span class="hand second"></span><span class="hub"></span><span class="ampm">'+(is24?'':(h>=12?'PM':'AM'))+'</span>'+Array.from({length:12},(_,i)=>{let a=i*Math.PI/6, x=50+39*Math.sin(a),y=50-39*Math.cos(a);return `<span class="mark" style="left:${x}%;top:${y}%">${i||12}</span>`}).join('');root.querySelector('.hour').style.transform=`translateX(-50%) rotate(${(h%12)*30+d.getMinutes()*.5}deg)`;root.querySelector('.minute').style.transform=`translateX(-50%) rotate(${d.getMinutes()*6}deg)`;root.querySelector('.second').style.transform=`translateX(-50%) rotate(${d.getSeconds()*6}deg)`;root.querySelector('.second').classList.toggle('hidden',!showSeconds);}
+ else {root.innerHTML=`<span class="digit" id="hh">${pad(displayH)}</span><span class="colon">:</span><span class="digit" id="mm">${pad(d.getMinutes())}</span><span class="colon" id="secondsColon">:</span><span class="digit ${showSeconds?'':'hidden'}" id="ss">${pad(d.getSeconds())}</span><span class="ampm" id="ampm">${is24?'':(h>=12?'PM':'AM')}</span>`;root.querySelector('#secondsColon').classList.toggle('hidden',!showSeconds);}
+ document.querySelectorAll('[data-clock-mode]').forEach(b=>b.classList.toggle('active',b.dataset.clockMode===clockMode));}
+document.querySelectorAll('[data-clock-mode]').forEach(b=>b.addEventListener('click',()=>{clockMode=b.dataset.clockMode;localStorage.setItem('sarbadipClockMode',clockMode);tickClock();}));
 setInterval(tickClock,250);tickClock();
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
 function fmt(ms,decimal=false){let t=Math.max(0,ms),m=Math.floor(t/60000),s=Math.floor(t/1000)%60;return decimal?`${pad(Math.floor(m/60))}:${pad(m%60)}.${Math.floor(t%1000/100)}`:`${pad(m)}:${pad(s)}`;}
@@ -164,11 +209,19 @@ $('stopAlarmSound').onclick=stopAlarmSound;
 function renderAlarms(){$('alarmList').innerHTML='';alarms.forEach((a,i)=>{const li=document.createElement('li'),s=document.createElement('span'),btn=document.createElement('button');s.textContent=a.time+(a.fired?' · Rang':' · Active');btn.textContent='Remove';btn.className='icon-btn';btn.onclick=()=>{alarms.splice(i,1);renderAlarms();};li.append(s,btn);$('alarmList').append(li);});}
 $('addAlarm').onclick=()=>{let t=$('alarmTime').value;if(!t)return;try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!alarmAudioContext)alarmAudioContext=new C();if(alarmAudioContext&&alarmAudioContext.state==='suspended')alarmAudioContext.resume();}catch(e){}alarms.push({time:t,fired:false});renderAlarms();};
 setInterval(()=>{const now=new Date(),t=`${pad(now.getHours())}:${pad(now.getMinutes())}`;alarms.forEach(a=>{if(a.time===t&&!a.fired){a.fired=true;startAlarmSound();renderAlarms();}});},1000);
-let calDate=new Date();function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});const g=$('calendarGrid');g.innerHTML='';['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(x=>{let d=document.createElement('div');d.className='dayname';d.textContent=x;g.append(d);});for(let i=0;i<first;i++)g.append(document.createElement('div'));for(let n=1;n<=days;n++){let d=document.createElement('div');d.textContent=n;if(n===new Date().getDate()&&m===new Date().getMonth()&&y===new Date().getFullYear())d.className='today';g.append(d);}}
-$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar();};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar();};renderCalendar();
+let calDate=new Date(),selectedDate=new Date(),events=JSON.parse(localStorage.getItem('sarbadipEvents')||'{}');
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function renderEvents(){const key=dateKey(selectedDate);$('selectedDateTitle').textContent=selectedDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});const ul=$('eventList');ul.innerHTML='';(events[key]||[]).forEach((ev,i)=>{const li=document.createElement('li'),sp=document.createElement('span'),del=document.createElement('button');sp.textContent=ev;del.textContent='Delete';del.className='icon-btn';del.onclick=()=>{events[key].splice(i,1);if(!events[key].length)delete events[key];saveEvents();};li.append(sp,del);ul.append(li);});}
+function saveEvents(){localStorage.setItem('sarbadipEvents',JSON.stringify(events));renderCalendar();renderEvents();}
+$('eventForm').onsubmit=e=>{e.preventDefault();const v=$('eventInput').value.trim();if(!v)return;const k=dateKey(selectedDate);(events[k]||(events[k]=[])).push(v);$('eventInput').value='';saveEvents();};
+function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});const g=$('calendarGrid');g.innerHTML='';['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(x=>{let d=document.createElement('div');d.className='dayname';d.textContent=x;g.append(d);});for(let i=0;i<first;i++)g.append(document.createElement('div'));for(let n=1;n<=days;n++){let d=new Date(y,m,n),el=document.createElement('div');el.textContent=n;el.className='day';if(dateKey(d)===dateKey(new Date()))el.classList.add('today');if(dateKey(d)===dateKey(selectedDate))el.classList.add('selected');if(events[dateKey(d)]?.length)el.classList.add('has-event');el.onclick=()=>{selectedDate=d;renderCalendar();renderEvents();};g.append(el);}}
+$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar();};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar();};renderCalendar();renderEvents();
 let todos=JSON.parse(localStorage.getItem('sarbadipTodos')||'[]');function renderTodos(){const ul=$('todoList');ul.innerHTML='';todos.forEach((t,i)=>{const li=document.createElement('li');if(t.done)li.className='done';const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{todos[i].done=cb.checked;saveTodos();};const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.textContent='×';del.className='icon-btn';del.setAttribute('aria-label','Delete task');del.onclick=()=>{todos.splice(i,1);saveTodos();};li.append(cb,span,del);ul.append(li);});}
 function saveTodos(){localStorage.setItem('sarbadipTodos',JSON.stringify(todos));renderTodos();}$('todoForm').onsubmit=e=>{e.preventDefault();const v=$('todoInput').value.trim();if(v){todos.push({text:v,done:false});$('todoInput').value='';saveTodos();}};renderTodos();
 $('notesText').value=localStorage.getItem('sarbadipNotes')||'';$('notesText').addEventListener('input',()=>{localStorage.setItem('sarbadipNotes',$('notesText').value);$('saveState').textContent='Saved';});
-$('format24').onchange=e=>{is24=e.target.checked;tickClock();};$('showSeconds').onchange=e=>{showSeconds=e.target.checked;tickClock();};
+$('format24').onchange=e=>{is24=e.target.checked;localStorage.setItem('sarbadip24',is24);tickClock();};$('showSeconds').onchange=e=>{showSeconds=e.target.checked;localStorage.setItem('sarbadipSeconds',showSeconds);tickClock();};
+const themes={violet:['#a78bfa','#130d20'],mint:['#8ce6bd','#071a14'],ocean:['#60c8f2','#071721'],sunset:['#ff9b78','#24100b'],rose:['#f08bb5','#210d18'],gold:['#f2cf70','#211908'],lime:['#b8f36b','#11150b']};
+function setTheme(name){const t=themes[name]||themes.violet;document.documentElement.style.setProperty('--accent',t[0]);document.documentElement.style.setProperty('--accentText',t[1]);localStorage.setItem('sarbadipTheme',name);}
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));setTheme(localStorage.getItem('sarbadipTheme')||'violet');
 </script>
 </body></html>

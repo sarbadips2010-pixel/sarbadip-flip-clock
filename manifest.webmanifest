@@ -1,11 +1,11 @@
 {
-  "name": "Sarbadip Flip Clock",
+  "name": "Sarbadip Flip Clock — Made By Sarbadip Samanta",
   "short_name": "Flip Clock",
   "description": "Clock, timers, alarms, notes and to-do list by Sarbadip.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c0d10",
-  "theme_color": "#0c0d10",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
   "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }

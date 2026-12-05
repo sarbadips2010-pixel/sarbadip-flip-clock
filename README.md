@@ -1,12 +1,17 @@
-# Sarbadip Flip Clock
+# Sarbadip Flip Clock — Version 4.0
 
-A single-page clock and productivity toolkit. Includes a Progressive Web App manifest and service worker for offline use after the first successful online visit.
+Updated productivity dashboard with:
+- Calendar events saved per date (add and delete)
+- Digital, Flip, and Analog clock styles
+- Automatic AM/PM in 12-hour mode
+- Seven selectable colour themes
+- Prominent app logo and bold creator footer
+- Existing stopwatch, study timer, alarm, countdown, to-do list, notes and PWA offline support
 
-## Deploy on GitHub Pages
-Upload **all four files** (`index.html`, `sw.js`, `manifest.webmanifest`, and `icon.svg`) to the repository root, then wait for GitHub Pages to publish. Open the site online once so the service worker can cache the app.
+## Publish on GitHub Pages
+Replace the existing `index.html`, `sw.js`, `manifest.webmanifest`, and `icon.svg` in your repository root with these files. Keep the files together in the root. Commit the changes and wait for GitHub Pages to update.
 
-## Install on Windows (Chrome or Edge)
-Open the published website, then use the browser's install icon in the address bar or menu → **Install page as app**.
+Open the website online once to let the updated service worker cache the new version. If an old version remains, close the installed app/browser tab and reopen it after the page refreshes.
 
-## Offline notes
-The app shell and its built-in features work offline after caching. Browser alarms require the app/page to remain open and the device to be awake; a web app cannot guarantee an alarm while the browser is closed or the computer is asleep. Notes and tasks are stored locally in that browser on that device.
+## Notes
+Calendar events, tasks, notes, and preferences are stored in this browser on this device. Alarm reminders require the app/page to remain open and the device to be awake; a web app cannot guarantee alarms while the browser is closed or the computer is asleep.
