@@ -1,20 +1,17 @@
-# Sarbadip Flip Clock — Version 6.0
+# Sarbadip Flip Clock — Version 7.0
 
-Updated productivity dashboard with:
-- Calendar events saved per date (add and delete)
-- Digital, Flip, and Analog clock styles with corrected live time display
-- Automatic AM/PM in 12-hour mode
-- Seven selectable colour themes plus a custom colour picker
-- Prominent app logo and bold creator footer
-- Precision stopwatch (hours, minutes, seconds and hundredths), study timer, alarm, countdown, to-do list, notes and PWA offline support
+V7.0 retains the V6.0 features and adds:
+- Digital and animated Flip display styles shared by the main clock, stopwatch, focus session timer, countdown timer, and compact dashboard timers. Analog remains available for the main clock; timer displays use the selected Digital or Flip style.
+- Completed focus sessions are recorded with completion date/time and focused duration. A running total is shown, and records are saved locally in the browser.
+- Focus history can be cleared from the Study section.
+
+Existing features retained: calendar events by date, 12/24-hour clock with AM/PM, show/hide seconds, analog clock, seven colour themes plus custom accent colour, stopwatch, focus/break timer, alarm, countdown, to-do list, notes, logo, creator footer, and offline PWA support.
 
 ## Publish on GitHub Pages
-Replace the existing `index.html`, `sw.js`, `manifest.webmanifest`, and `icon.svg` in your repository root with these files. Keep the files together in the root. Commit the changes and wait for GitHub Pages to update.
+1. Extract this ZIP.
+2. Upload all five files (`index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg`, and `README.md`) to the root of your GitHub repository, replacing the old files.
+3. Commit the changes and wait for GitHub Pages deployment to finish.
+4. Open the site online once, then refresh. If an installed app shows the old version, close it and reopen it after the service worker updates.
 
-Open the website online once to let the updated service worker cache the new version. If an old version remains, close the installed app/browser tab and reopen it after the page refreshes.
-
-## Notes
-Calendar events, tasks, notes, and preferences are stored in this browser on this device. Alarm reminders require the app/page to remain open and the device to be awake; a web app cannot guarantee alarms while the browser is closed or the computer is asleep.
-
-
-Version 6.0 update: Stopwatch now displays only hours, minutes, and whole seconds in HH:MM:SS format. Hundredths/milliseconds are no longer displayed. The offline cache version is updated to v6.
+## Data and alarm notes
+Focus history, calendar events, tasks, notes, and preferences are stored in local storage on this browser/device; they do not automatically sync to other devices. Alarm reminders require the app/page to remain open and the device to stay awake.

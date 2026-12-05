@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sarbadip-flip-clock-v6';
+const CACHE_NAME = 'sarbadip-flip-clock-v7';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {

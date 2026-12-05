@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Sarbadip Flip Clock — Made By Sarbadip Samanta</title>
+<title>Sarbadip Flip Clock — Version 7.0</title>
 <style>
 :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--text:#f3f4f6;--muted:#9298a5;--line:#292d36;--accent:#b8f36b;--accentText:#11150b;--radius:20px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#252b31 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -46,6 +46,14 @@ body{background:radial-gradient(ellipse at 12% 0%,#25234a 0%,transparent 42%),ra
 .event-item span{flex:1;overflow-wrap:anywhere}
 .footer{margin-top:24px;padding:22px 12px;border-top:1px solid #ffffff20;font-size:14px;letter-spacing:.06em;color:#b7c0d4}
 .footer strong{font-size:16px;color:var(--accent);font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.time-display{font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-display.flip-display{display:flex;justify-content:center;align-items:center;gap:clamp(3px,1vw,9px)}
+.time-cell{display:inline-flex;align-items:center;justify-content:center;min-width:.68em}
+.flip-display .time-cell{padding:.12em .12em .16em;border-radius:10px;background:linear-gradient(180deg,#29344a 0 49%,#111827 50%);border:1px solid #ffffff20;box-shadow:0 5px 15px #0005;color:#f7f8fb;text-shadow:0 1px 1px #0008}
+.flip-display .time-cell.flipping{animation:flipDigit .38s ease both}
+.flip-display .time-separator{color:var(--accent);font-weight:800}
+@keyframes flipDigit{0%{transform:rotateX(0);filter:brightness(1)}45%{transform:rotateX(-88deg);filter:brightness(.65)}100%{transform:rotateX(0);filter:brightness(1)}}
+.focus-history{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.focus-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.focus-total{font-size:22px;font-weight:850;color:var(--accent);font-variant-numeric:tabular-nums}
 @media(max-width:600px){.brand img{width:44px;height:44px}.clock-panel{min-height:300px}.analog-face{width:205px;height:205px}}
 
 @media(max-width:760px){.wrap{padding:18px 14px}.layout{grid-template-columns:1fr}.clock-panel{min-height:260px}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:18px}.tabs{margin-top:16px}.weather{max-width:55%;text-align:right}}
@@ -59,17 +67,17 @@ body{background:radial-gradient(ellipse at 12% 0%,#25234a 0%,transparent 42%),ra
     <section class="layout">
       <div class="panel clock-panel">
         <div class="eyebrow">Local time</div>
-        <div class="clock-mode" aria-label="Clock style"><button class="active" data-clock-mode="digital">Digital</button><button data-clock-mode="flip">Flip</button><button data-clock-mode="analog">Analog</button></div>
+        <div class="clock-mode" aria-label="Clock style"><button class="active" data-clock-mode="digital">Digital</button><button data-clock-mode="flip">Flip</button><button data-clock-mode="analog">Analog</button></div><div class="hint">Digital and Flip styles also apply to the stopwatch, focus session and countdown timer. Analog is for the main clock.</div>
         <div class="clock" id="clockDisplay"><span class="digit" id="hh">00</span><span class="colon">:</span><span class="digit" id="mm">00</span><span class="colon" id="secondsColon">:</span><span class="digit" id="ss">00</span><span class="ampm" id="ampm"></span></div>
         <div class="date" id="dateLine">Loading date…</div>
       </div>
       <aside class="side">
         <div class="panel">
-          <h2>Stopwatch</h2><div class="big-number" id="miniStop">00:00:00</div>
+          <h2>Stopwatch</h2><div class="big-number" id="miniStop" data-time-display>00:00:00</div>
           <div class="actions"><button class="primary" id="miniStart">Start</button><button id="miniReset">Reset</button></div>
         </div>
         <div class="panel">
-          <h2>Focus session</h2><div class="big-number" id="miniFocus">25:00</div>
+          <h2>Focus session</h2><div class="big-number" id="miniFocus" data-time-display>25:00</div>
           <div class="subline" id="focusStatus">Ready when you are</div>
           <div class="actions" style="margin-top:12px"><button class="primary" id="miniFocusStart">Start</button><button id="miniFocusReset">Reset</button></div>
         </div>
@@ -84,13 +92,14 @@ body{background:radial-gradient(ellipse at 12% 0%,#25234a 0%,transparent 42%),ra
     </section>
     <section class="panel tool" id="stopwatch">
       <div class="tool-head"><h2>Stopwatch</h2><span class="muted">Track elapsed time</span></div>
-      <div class="center"><div class="timer-display" id="stopDisplay">00:00:00</div><div class="controls"><button class="primary" id="stopToggle">Start</button><button id="stopReset">Reset</button></div></div>
+      <div class="center"><div class="timer-display" id="stopDisplay" data-time-display>00:00:00</div><div class="controls"><button class="primary" id="stopToggle">Start</button><button id="stopReset">Reset</button></div></div>
     </section>
     <section class="panel tool" id="study">
       <div class="tool-head"><h2>Study timer</h2><span class="muted" id="studyLabel">Focus</span></div>
-      <div class="center"><div class="timer-display" id="studyDisplay">25:00</div><div class="controls"><button class="primary" id="studyToggle">Start</button><button id="studySkip">Skip</button><button id="studyReset">Reset</button></div>
+      <div class="center"><div class="timer-display" id="studyDisplay" data-time-display>25:00</div><div class="controls"><button class="primary" id="studyToggle">Start</button><button id="studySkip">Skip</button><button id="studyReset">Reset</button></div>
         <div class="setting-row"><div><span class="subline">Focus</span><strong><button id="focusMinus">−</button> <span id="focusMins">25</span> <button id="focusPlus">+</button></strong></div><div><span class="subline">Break</span><strong><button id="breakMinus">−</button> <span id="breakMins">5</span> <button id="breakPlus">+</button></strong></div></div>
       </div>
+      <div class="focus-history"><div class="focus-history-head"><div><h3 style="margin:0">Completed focus sessions</h3><div class="subline">Your completed study time, saved on this device</div></div><button id="clearFocusHistory" class="ghost">Clear history</button></div><div class="focus-total" id="focusTotal">Total focused: 00:00:00</div><ul class="list" id="focusHistoryList"></ul></div>
     </section>
     <section class="panel tool" id="alarm">
       <div class="tool-head"><h2>Alarm</h2><span class="muted">Set a reminder time</span></div>
@@ -99,7 +108,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#25234a 0%,transparent 42%),ra
     </section>
     <section class="panel tool" id="timer">
       <div class="tool-head"><h2>Countdown timer</h2><span class="muted">A quick reset for your day</span></div>
-      <div class="center"><div class="timer-display" id="countDisplay">05:00</div><div class="controls"><button class="primary" id="countToggle">Start</button><button id="countReset">Reset</button></div>
+      <div class="center"><div class="timer-display" id="countDisplay" data-time-display>05:00</div><div class="controls"><button class="primary" id="countToggle">Start</button><button id="countReset">Reset</button></div>
         <div class="setting-row"><button id="countMinus">−</button><strong><span id="countMins">5</span> min</strong><button id="countPlus">+</button></div>
         <div class="controls"><button class="quick" data-min="5">5</button><button class="quick" data-min="10">10</button><button class="quick" data-min="15">15</button><button class="quick" data-min="30">30</button></div>
       </div>
@@ -152,25 +161,38 @@ function tickClock(){
  }
  document.querySelectorAll('[data-clock-mode]').forEach(b=>b.classList.toggle('active',b.dataset.clockMode===clockMode));
 }
-document.querySelectorAll('[data-clock-mode]').forEach(b=>b.addEventListener('click',()=>{clockMode=b.dataset.clockMode;localStorage.setItem('sarbadipClockMode',clockMode);tickClock();}));
+document.querySelectorAll('[data-clock-mode]').forEach(b=>b.addEventListener('click',()=>{clockMode=b.dataset.clockMode;localStorage.setItem('sarbadipClockMode',clockMode);tickClock();document.querySelectorAll('[data-time-display]').forEach(el=>renderTimeDisplay(el,el.dataset.lastValue||el.textContent));}));
 setInterval(tickClock,250);tickClock();
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
 function fmt(ms){const totalSeconds=Math.floor(Math.max(0,ms)/1000);const h=Math.floor(totalSeconds/3600),m=Math.floor(totalSeconds/60)%60,sec=totalSeconds%60;return `${pad(h)}:${pad(m)}:${pad(sec)}`;}
+function renderTimeDisplay(el,value){
+ if(!el)return;
+ const flip=clockMode==='flip';
+ if(!flip){el.classList.remove('flip-display');el.textContent=value;el.dataset.lastValue=value;return;}
+ const previous=el.dataset.lastValue||'';el.classList.add('flip-display');
+ el.innerHTML=Array.from(value).map((ch,i)=>ch===':'?'<span class="time-separator">:</span>':`<span class="time-cell${previous[i]&&previous[i]!==ch?' flipping':''}">${ch}</span>`).join('');
+ el.dataset.lastValue=value;
+}
 let swStart=0,swElapsed=0,swRun=false,swInt=null;
 function stopwatchValue(){return swElapsed+(swRun?performance.now()-swStart:0);}
-function drawSW(){const value=fmt(stopwatchValue());$('stopDisplay').textContent=value;$('miniStop').textContent=value;}
+function drawSW(){const value=fmt(stopwatchValue());renderTimeDisplay($('stopDisplay'),value);renderTimeDisplay($('miniStop'),value);}
 function toggleSW(){if(swRun){swElapsed=stopwatchValue();swRun=false;if(swInt!==null)clearInterval(swInt);swInt=null;$('stopToggle').textContent=$('miniStart').textContent='Start';}else{swStart=performance.now();swRun=true;swInt=setInterval(drawSW,20);$('stopToggle').textContent=$('miniStart').textContent='Pause';}drawSW();}
 function resetSW(){swRun=false;if(swInt!==null)clearInterval(swInt);swInt=null;swElapsed=0;swStart=0;$('stopToggle').textContent=$('miniStart').textContent='Start';drawSW();}
 $('stopToggle').onclick=$('miniStart').onclick=toggleSW;$('stopReset').onclick=$('miniReset').onclick=resetSW;
 let focusM=25,breakM=5,studyRemain=focusM*60,studyRun=false,studyBreak=false,studyInt;
-function drawStudy(){let m=Math.floor(studyRemain/60),s=studyRemain%60;$('studyDisplay').textContent=$('miniFocus').textContent=`${pad(m)}:${pad(s)}`;$('focusMins').textContent=focusM;$('breakMins').textContent=breakM;$('studyLabel').textContent=studyBreak?'Break':'Focus';$('focusStatus').textContent=studyBreak?'Break time':'Ready when you are';}
-function studyStep(){if(studyRemain>0){studyRemain--;drawStudy();}else{studyBreak=!studyBreak;studyRemain=(studyBreak?breakM:focusM)*60;studyRun=false;clearInterval(studyInt);$('studyToggle').textContent=$('miniFocusStart').textContent='Start';drawStudy();beep();}}
-function toggleStudy(){if(studyRun){studyRun=false;clearInterval(studyInt);$('studyToggle').textContent=$('miniFocusStart').textContent='Start';}else{studyRun=true;studyInt=setInterval(studyStep,1000);$('studyToggle').textContent=$('miniFocusStart').textContent='Pause';}}
-function resetStudy(){studyRun=false;clearInterval(studyInt);studyBreak=false;studyRemain=focusM*60;$('studyToggle').textContent=$('miniFocusStart').textContent='Start';drawStudy();}
-$('studyToggle').onclick=$('miniFocusStart').onclick=toggleStudy;$('studyReset').onclick=$('miniFocusReset').onclick=resetStudy;$('studySkip').onclick=()=>{studyBreak=!studyBreak;studyRemain=(studyBreak?breakM:focusM)*60;drawStudy();};
-$('focusMinus').onclick=()=>{focusM=Math.max(1,focusM-1);resetStudy();};$('focusPlus').onclick=()=>{focusM=Math.min(180,focusM+1);resetStudy();};$('breakMinus').onclick=()=>{breakM=Math.max(1,breakM-1);drawStudy();};$('breakPlus').onclick=()=>{breakM=Math.min(60,breakM+1);drawStudy();};drawStudy();
+let focusHistory=JSON.parse(localStorage.getItem('sarbadipFocusHistory')||'[]'),focusElapsed=0;
+function formatDuration(total){const h=Math.floor(total/3600),m=Math.floor(total/60)%60,sec=total%60;return `${pad(h)}:${pad(m)}:${pad(sec)}`;}
+function saveFocusHistory(){localStorage.setItem('sarbadipFocusHistory',JSON.stringify(focusHistory));renderFocusHistory();}
+function renderFocusHistory(){const total=focusHistory.reduce((sum,x)=>sum+(Number(x.seconds)||0),0);$('focusTotal').textContent=`Total focused: ${formatDuration(total)}`;const ul=$('focusHistoryList');ul.innerHTML='';focusHistory.slice().reverse().forEach(item=>{const li=document.createElement('li'),name=document.createElement('span'),time=document.createElement('small');name.textContent=new Date(item.completedAt).toLocaleString();time.textContent=formatDuration(item.seconds);li.append(name,time);ul.append(li);});if(!focusHistory.length){const li=document.createElement('li');li.innerHTML='<span class="muted">No completed sessions yet.</span>';ul.append(li);}}
+function recordCompletedFocus(){const seconds=focusElapsed;if(seconds>0){focusHistory.push({completedAt:new Date().toISOString(),seconds,plannedMinutes:focusM});saveFocusHistory();}focusElapsed=0;}
+function drawStudy(){let m=Math.floor(studyRemain/60),s=studyRemain%60;const value=`${pad(m)}:${pad(s)}`;renderTimeDisplay($('studyDisplay'),value);renderTimeDisplay($('miniFocus'),value);$('focusMins').textContent=focusM;$('breakMins').textContent=breakM;$('studyLabel').textContent=studyBreak?'Break':'Focus';$('focusStatus').textContent=studyBreak?'Break time':(studyRun?'Focus session in progress':'Ready when you are');}
+function studyStep(){if(studyRemain>0){if(!studyBreak)focusElapsed++;studyRemain--;drawStudy();}if(studyRemain===0){studyRun=false;clearInterval(studyInt);studyInt=null;$('studyToggle').textContent=$('miniFocusStart').textContent='Start';if(!studyBreak){recordCompletedFocus();studyBreak=true;studyRemain=breakM*60;}else{studyBreak=false;studyRemain=focusM*60;focusElapsed=0;}drawStudy();beep();}}
+function toggleStudy(){if(studyRun){studyRun=false;clearInterval(studyInt);studyInt=null;$('studyToggle').textContent=$('miniFocusStart').textContent='Start';}else{studyRun=true;studyInt=setInterval(studyStep,1000);$('studyToggle').textContent=$('miniFocusStart').textContent='Pause';drawStudy();}}
+function resetStudy(){studyRun=false;clearInterval(studyInt);studyInt=null;studyBreak=false;studyRemain=focusM*60;focusElapsed=0;$('studyToggle').textContent=$('miniFocusStart').textContent='Start';drawStudy();}
+$('studyToggle').onclick=$('miniFocusStart').onclick=toggleStudy;$('studyReset').onclick=$('miniFocusReset').onclick=resetStudy;$('studySkip').onclick=()=>{if(!studyBreak)focusElapsed=0;studyBreak=!studyBreak;studyRemain=(studyBreak?breakM:focusM)*60;drawStudy();};
+$('focusMinus').onclick=()=>{focusM=Math.max(1,focusM-1);resetStudy();};$('focusPlus').onclick=()=>{focusM=Math.min(180,focusM+1);resetStudy();};$('breakMinus').onclick=()=>{breakM=Math.max(1,breakM-1);drawStudy();};$('breakPlus').onclick=()=>{breakM=Math.min(60,breakM+1);drawStudy();};$('clearFocusHistory').onclick=()=>{if(confirm('Clear all completed focus session records?')){focusHistory=[];saveFocusHistory();}};renderFocusHistory();drawStudy();
 let countM=5,countRemain=300,countRun=false,countInt;
-function drawCount(){$('countDisplay').textContent=fmt(countRemain*1000);$('countMins').textContent=countM;}
+function drawCount(){renderTimeDisplay($('countDisplay'),fmt(countRemain*1000));$('countMins').textContent=countM;}
 function countTick(){if(countRemain>0){countRemain--;drawCount();}else{countRun=false;clearInterval(countInt);$('countToggle').textContent='Start';beep();}}
 function toggleCount(){if(countRun){countRun=false;clearInterval(countInt);$('countToggle').textContent='Start';}else{countRun=true;countInt=setInterval(countTick,1000);$('countToggle').textContent='Pause';}}
 function resetCount(){countRun=false;clearInterval(countInt);countRemain=countM*60;$('countToggle').textContent='Start';drawCount();}
