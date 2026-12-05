@@ -1,7 +1,7 @@
 {
-  "name": "Sarbadip Flip Clock V7.0",
+  "name": "Sarbadip Flip Clock V8.2",
   "short_name": "Sarbadip Clock",
-  "description": "A personal clock and focus dashboard with shared animated flip displays and detailed focus session history.",
+  "description": "A personal clock and focus dashboard with a large digital and animated flip clock, plus detailed focus session history.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

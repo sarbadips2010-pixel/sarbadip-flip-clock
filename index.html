@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Sarbadip Flip Clock — Version 7.0</title>
+<title>Sarbadip Flip Clock — Version 8.2</title>
 <style>
 :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--text:#f3f4f6;--muted:#9298a5;--line:#292d36;--accent:#b8f36b;--accentText:#11150b;--radius:20px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#252b31 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -75,12 +75,16 @@ body{background:radial-gradient(ellipse at 12% 0%,#25234a 0%,transparent 42%),ra
 .focus-session .session-date strong{display:block;font-size:13px}
 .focus-session .session-date small{display:block;color:var(--muted);font-size:11px}
 .focus-session .session-duration{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:430px){.focus-stats{grid-template-columns:1fr 1fr}.focus-stat:first-child{grid-column:1/-1}.clock.clock-flip .time-cell{font-size:clamp(48px,14vw,72px)}}
-
-@media(max-width:600px){.brand img{width:44px;height:44px}.clock-panel{min-height:300px}.analog-face{width:205px;height:205px}}
-
-@media(max-width:760px){.wrap{padding:18px 14px}.layout{grid-template-columns:1fr}.clock-panel{min-height:260px}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:18px}.tabs{margin-top:16px}.weather{max-width:55%;text-align:right}}
-@media(max-width:430px){.side{grid-template-columns:1fr}.top{margin-bottom:20px}.clock{gap:5px}.digit{font-size:clamp(54px,17vw,76px)}.colon{font-size:44px}}
+/* V8.2: make the main clock genuinely large in BOTH Digital and Flip modes */
+.clock-panel{min-height:450px;padding:28px 18px}
+#clockDisplay.clock{width:100%;display:flex;justify-content:center;align-items:center;gap:clamp(5px,1.1vw,14px);margin:28px 0 14px;white-space:nowrap}
+#clockDisplay.clock.clock-flip .time-cell{font-size:clamp(88px,10.5vw,150px)!important;min-width:.70em;padding:.13em .07em .16em}
+#clockDisplay.clock.clock-flip .time-separator{font-size:clamp(72px,8.5vw,120px)!important}
+#clockDisplay.clock.clock-digital .time-cell{font-size:clamp(88px,10.5vw,150px)!important;line-height:1}
+#clockDisplay.clock.clock-digital .time-separator{font-size:clamp(72px,8.5vw,120px)!important}
+#clockDisplay.clock .ampm{font-size:clamp(16px,2vw,25px)}
+@media(max-width:760px){.clock-panel{min-height:370px;padding:24px 12px}#clockDisplay.clock.clock-flip .time-cell,#clockDisplay.clock.clock-digital .time-cell{font-size:clamp(64px,12vw,100px)!important}#clockDisplay.clock.clock-flip .time-separator,#clockDisplay.clock.clock-digital .time-separator{font-size:clamp(52px,10vw,82px)!important}}
+@media(max-width:430px){.clock-panel{min-height:320px}#clockDisplay.clock{gap:3px;margin:20px 0 12px}#clockDisplay.clock.clock-flip .time-cell,#clockDisplay.clock.clock-digital .time-cell{font-size:clamp(42px,11.5vw,62px)!important}#clockDisplay.clock.clock-flip .time-separator,#clockDisplay.clock.clock-digital .time-separator{font-size:clamp(36px,9vw,50px)!important}#clockDisplay.clock .ampm{font-size:12px;margin-left:1px}}
 </style>
 </head>
 <body>
