@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d10">
+<title>Flip Clock — Made By Sarbadip</title>
+<style>
+:root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--text:#f3f4f6;--muted:#9298a5;--line:#292d36;--accent:#b8f36b;--accentText:#11150b;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#252b31 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;transition:.15s}button:hover{border-color:#59616e;transform:translateY(-1px)}button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:700}button.ghost{background:transparent}.wrap{max-width:1080px;margin:auto;padding:28px 22px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#dce3d7}.weather{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,rgba(28,31,38,.96),rgba(19,21,26,.96));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 16px 50px #0003}.clock-panel{min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}.clock{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-variant-numeric:tabular-nums}.digit{font-size:clamp(62px,11vw,116px);font-weight:800;letter-spacing:-.07em;line-height:1;background:linear-gradient(180deg,#fff 0%,#c9ced6 100%);color:transparent;background-clip:text}.colon{font-size:clamp(48px,8vw,82px);color:#707784;margin-top:-10px}.date{color:var(--muted);font-size:14px}.side{display:flex;flex-direction:column;gap:18px}.side .panel{flex:1}.panel h2{font-size:15px;margin:0 0 14px;letter-spacing:.02em}.muted{color:var(--muted)}.big-number{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.05em;margin:8px 0 14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 16px;margin:24px 0 0;scrollbar-width:thin}.tabs button{white-space:nowrap;font-size:13px;padding:9px 13px}.tabs button.active{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:750}.tool{display:none;min-height:250px}.tool.active{display:block}.tool-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.tool-head h2{font-size:18px;margin:0}.center{text-align:center}.timer-display{font-size:clamp(54px,9vw,84px);font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:14px 0}.subline{color:var(--muted);font-size:13px}.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.setting-row{display:flex;align-items:center;justify-content:center;gap:22px;margin:16px 0}.setting-row strong{display:block;font-size:24px}.setting-row button{padding:5px 12px}.field{width:100%;background:#0f1115;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;outline:none}.field:focus{border-color:var(--accent)}.row{display:flex;gap:8px}.row .field{min-width:0}.list{list-style:none;padding:0;margin:14px 0 0}.list li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}.list li span{flex:1;min-width:0;overflow-wrap:anywhere}.list li.done span{text-decoration:line-through;color:var(--muted)}.list small{color:var(--muted)}.icon-btn{padding:5px 9px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar-grid div{text-align:center;padding:8px 2px;border-radius:9px;font-size:13px}.calendar-grid .dayname{color:var(--muted);font-size:11px}.calendar-grid .today{background:var(--accent);color:var(--accentText);font-weight:800}.note{min-height:160px;resize:vertical}.footer{text-align:center;color:#7f8793;font-size:12px;padding:28px 0 4px}.footer strong{color:#dce3d7;font-weight:650}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){.wrap{padding:18px 14px}.layout{grid-template-columns:1fr}.clock-panel{min-height:260px}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:18px}.tabs{margin-top:16px}.weather{max-width:55%;text-align:right}}
+@media(max-width:430px){.side{grid-template-columns:1fr}.top{margin-bottom:20px}.clock{gap:5px}.digit{font-size:clamp(54px,17vw,76px)}.colon{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">◷ &nbsp; FLIP CLOCK</div><div class="weather" id="weather">Your time, your pace.</div></header>
+  <main>
+    <section class="layout">
+      <div class="panel clock-panel">
+        <div class="eyebrow">Local time</div>
+        <div class="clock"><span class="digit" id="hh">00</span><span class="colon">:</span><span class="digit" id="mm">00</span><span class="colon" id="secondsColon">:</span><span class="digit" id="ss">00</span></div>
+        <div class="date" id="dateLine">Loading date…</div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Stopwatch</h2><div class="big-number" id="miniStop">00:00.0</div>
+          <div class="actions"><button class="primary" id="miniStart">Start</button><button id="miniReset">Reset</button></div>
+        </div>
+        <div class="panel">
+          <h2>Focus session</h2><div class="big-number" id="miniFocus">25:00</div>
+          <div class="subline" id="focusStatus">Ready when you are</div>
+          <div class="actions" style="margin-top:12px"><button class="primary" id="miniFocusStart">Start</button><button id="miniFocusReset">Reset</button></div>
+        </div>
+      </aside>
+    </section>
+    <nav class="tabs" aria-label="Tools">
+      <button class="active" data-tab="clock">Clock</button><button data-tab="stopwatch">Stopwatch</button><button data-tab="study">Study</button><button data-tab="alarm">Alarm</button><button data-tab="timer">Timer</button><button data-tab="calendar">Calendar</button><button data-tab="todo">To-do</button><button data-tab="notes">Notes</button><button data-tab="settings">Settings</button>
+    </nav>
+    <section class="panel tool active" id="clock">
+      <div class="tool-head"><h2>Clock</h2><span class="muted">A little space to focus</span></div>
+      <p class="muted">Your clock follows your device's local time. Keep this page open while you work, study, or take a break.</p>
+    </section>
+    <section class="panel tool" id="stopwatch">
+      <div class="tool-head"><h2>Stopwatch</h2><span class="muted">Track elapsed time</span></div>
+      <div class="center"><div class="timer-display" id="stopDisplay">00:00.0</div><div class="controls"><button class="primary" id="stopToggle">Start</button><button id="stopReset">Reset</button></div></div>
+    </section>
+    <section class="panel tool" id="study">
+      <div class="tool-head"><h2>Study timer</h2><span class="muted" id="studyLabel">Focus</span></div>
+      <div class="center"><div class="timer-display" id="studyDisplay">25:00</div><div class="controls"><button class="primary" id="studyToggle">Start</button><button id="studySkip">Skip</button><button id="studyReset">Reset</button></div>
+        <div class="setting-row"><div><span class="subline">Focus</span><strong><button id="focusMinus">−</button> <span id="focusMins">25</span> <button id="focusPlus">+</button></strong></div><div><span class="subline">Break</span><strong><button id="breakMinus">−</button> <span id="breakMins">5</span> <button id="breakPlus">+</button></strong></div></div>
+      </div>
+    </section>
+    <section class="panel tool" id="alarm">
+      <div class="tool-head"><h2>Alarm</h2><span class="muted">Set a reminder time</span></div>
+      <div class="row"><input class="field" type="time" id="alarmTime"><button class="primary" id="addAlarm">Add alarm</button></div>
+      <p class="hint">Keep this tab open. Your browser may ask for permission before playing an alert sound.</p><ul class="list" id="alarmList"></ul>
+    </section>
+    <section class="panel tool" id="timer">
+      <div class="tool-head"><h2>Countdown timer</h2><span class="muted">A quick reset for your day</span></div>
+      <div class="center"><div class="timer-display" id="countDisplay">05:00</div><div class="controls"><button class="primary" id="countToggle">Start</button><button id="countReset">Reset</button></div>
+        <div class="setting-row"><button id="countMinus">−</button><strong><span id="countMins">5</span> min</strong><button id="countPlus">+</button></div>
+        <div class="controls"><button class="quick" data-min="5">5</button><button class="quick" data-min="10">10</button><button class="quick" data-min="15">15</button><button class="quick" data-min="30">30</button></div>
+      </div>
+    </section>
+    <section class="panel tool" id="calendar">
+      <div class="tool-head"><h2>Calendar</h2><span class="muted">This month</span></div>
+      <div class="calendar-head"><button id="prevMonth">‹</button><strong id="monthTitle"></strong><button id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+    <section class="panel tool" id="todo">
+      <div class="tool-head"><h2>To-do list</h2><span class="muted">One thing at a time</span></div>
+      <form class="row" id="todoForm"><input class="field" id="todoInput" placeholder="Add a task…" maxlength="120" required><button class="primary">Add</button></form><ul class="list" id="todoList"></ul>
+    </section>
+    <section class="panel tool" id="notes">
+      <div class="tool-head"><h2>Notes</h2><span class="muted" id="saveState">Saved on this device</span></div>
+      <textarea class="field note" id="notesText" placeholder="Write down an idea, a reminder, or a thought…"></textarea>
+    </section>
+    <section class="panel tool" id="settings">
+      <div class="tool-head"><h2>Settings</h2><span class="muted">Make it yours</span></div>
+      <label class="row" style="align-items:center;justify-content:space-between;margin:12px 0"><span>24-hour clock</span><input type="checkbox" id="format24"></label>
+      <label class="row" style="align-items:center;justify-content:space-between;margin:12px 0"><span>Show seconds</span><input type="checkbox" id="showSeconds" checked></label>
+      <p class="hint">Settings and notes are saved in this browser on this device.</p>
+    </section>
+  </main>
+  <footer class="footer">Made By <strong>Sarbadip</strong></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+let is24=false,showSeconds=true;
+function tickClock(){const d=new Date();let h=d.getHours();$('hh').textContent=pad(is24?h:(h%12||12));$('mm').textContent=pad(d.getMinutes());$('ss').textContent=pad(d.getSeconds());$('ss').classList.toggle('hidden',!showSeconds);$('secondsColon').classList.toggle('hidden',!showSeconds);$('dateLine').textContent=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+setInterval(tickClock,250);tickClock();
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+function fmt(ms,decimal=false){let t=Math.max(0,ms),m=Math.floor(t/60000),s=Math.floor(t/1000)%60;return decimal?`${pad(Math.floor(m/60))}:${pad(m%60)}.${Math.floor(t%1000/100)}`:`${pad(m)}:${pad(s)}`;}
+let swStart=0,swElapsed=0,swRun=false,swInt;
+function drawSW(){let v=swElapsed+(swRun?Date.now()-swStart:0);$('stopDisplay').textContent=fmt(v,true);$('miniStop').textContent=fmt(v,true);}
+function toggleSW(){if(swRun){swElapsed+=Date.now()-swStart;swRun=false;clearInterval(swInt);$('stopToggle').textContent=$('miniStart').textContent='Start';}else{swStart=Date.now();swRun=true;swInt=setInterval(drawSW,80);$('stopToggle').textContent=$('miniStart').textContent='Pause';}drawSW();}
+function resetSW(){swRun=false;clearInterval(swInt);swElapsed=0;$('stopToggle').textContent=$('miniStart').textContent='Start';drawSW();}
+$('stopToggle').onclick=$('miniStart').onclick=toggleSW;$('stopReset').onclick=$('miniReset').onclick=resetSW;
+let focusM=25,breakM=5,studyRemain=focusM*60,studyRun=false,studyBreak=false,studyInt;
+function drawStudy(){let m=Math.floor(studyRemain/60),s=studyRemain%60;$('studyDisplay').textContent=$('miniFocus').textContent=`${pad(m)}:${pad(s)}`;$('focusMins').textContent=focusM;$('breakMins').textContent=breakM;$('studyLabel').textContent=studyBreak?'Break':'Focus';$('focusStatus').textContent=studyBreak?'Break time':'Ready when you are';}
+function studyStep(){if(studyRemain>0){studyRemain--;drawStudy();}else{studyBreak=!studyBreak;studyRemain=(studyBreak?breakM:focusM)*60;studyRun=false;clearInterval(studyInt);$('studyToggle').textContent=$('miniFocusStart').textContent='Start';drawStudy();beep();}}
+function toggleStudy(){if(studyRun){studyRun=false;clearInterval(studyInt);$('studyToggle').textContent=$('miniFocusStart').textContent='Start';}else{studyRun=true;studyInt=setInterval(studyStep,1000);$('studyToggle').textContent=$('miniFocusStart').textContent='Pause';}}
+function resetStudy(){studyRun=false;clearInterval(studyInt);studyBreak=false;studyRemain=focusM*60;$('studyToggle').textContent=$('miniFocusStart').textContent='Start';drawStudy();}
+$('studyToggle').onclick=$('miniFocusStart').onclick=toggleStudy;$('studyReset').onclick=$('miniFocusReset').onclick=resetStudy;$('studySkip').onclick=()=>{studyBreak=!studyBreak;studyRemain=(studyBreak?breakM:focusM)*60;drawStudy();};
+$('focusMinus').onclick=()=>{focusM=Math.max(1,focusM-1);resetStudy();};$('focusPlus').onclick=()=>{focusM=Math.min(180,focusM+1);resetStudy();};$('breakMinus').onclick=()=>{breakM=Math.max(1,breakM-1);drawStudy();};$('breakPlus').onclick=()=>{breakM=Math.min(60,breakM+1);drawStudy();};drawStudy();
+let countM=5,countRemain=300,countRun=false,countInt;
+function drawCount(){$('countDisplay').textContent=fmt(countRemain*1000);$('countMins').textContent=countM;}
+function countTick(){if(countRemain>0){countRemain--;drawCount();}else{countRun=false;clearInterval(countInt);$('countToggle').textContent='Start';beep();}}
+function toggleCount(){if(countRun){countRun=false;clearInterval(countInt);$('countToggle').textContent='Start';}else{countRun=true;countInt=setInterval(countTick,1000);$('countToggle').textContent='Pause';}}
+function resetCount(){countRun=false;clearInterval(countInt);countRemain=countM*60;$('countToggle').textContent='Start';drawCount();}
+$('countToggle').onclick=toggleCount;$('countReset').onclick=resetCount;$('countMinus').onclick=()=>{countM=Math.max(1,countM-1);resetCount();};$('countPlus').onclick=()=>{countM=Math.min(180,countM+1);resetCount();};document.querySelectorAll('.quick').forEach(b=>b.onclick=()=>{countM=+b.dataset.min;resetCount();});drawCount();
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.value=.12;o.start();o.stop(c.currentTime+.35);}catch(e){}}
+let alarms=[];function renderAlarms(){$('alarmList').innerHTML='';alarms.forEach((a,i)=>{const li=document.createElement('li'),s=document.createElement('span'),btn=document.createElement('button');s.textContent=a.time+(a.fired?' · Done':' · Active');btn.textContent='Remove';btn.className='icon-btn';btn.onclick=()=>{alarms.splice(i,1);renderAlarms();};li.append(s,btn);$('alarmList').append(li);});}
+$('addAlarm').onclick=()=>{let t=$('alarmTime').value;if(!t)return;alarms.push({time:t,fired:false});renderAlarms();};
+setInterval(()=>{const now=new Date(),t=`${pad(now.getHours())}:${pad(now.getMinutes())}`;alarms.forEach(a=>{if(a.time===t&&!a.fired){a.fired=true;beep();renderAlarms();}});},15000);
+let calDate=new Date();function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});const g=$('calendarGrid');g.innerHTML='';['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(x=>{let d=document.createElement('div');d.className='dayname';d.textContent=x;g.append(d);});for(let i=0;i<first;i++)g.append(document.createElement('div'));for(let n=1;n<=days;n++){let d=document.createElement('div');d.textContent=n;if(n===new Date().getDate()&&m===new Date().getMonth()&&y===new Date().getFullYear())d.className='today';g.append(d);}}
+$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar();};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar();};renderCalendar();
+let todos=JSON.parse(localStorage.getItem('sarbadipTodos')||'[]');function renderTodos(){const ul=$('todoList');ul.innerHTML='';todos.forEach((t,i)=>{const li=document.createElement('li');if(t.done)li.className='done';const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{todos[i].done=cb.checked;saveTodos();};const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.textContent='×';del.className='icon-btn';del.setAttribute('aria-label','Delete task');del.onclick=()=>{todos.splice(i,1);saveTodos();};li.append(cb,span,del);ul.append(li);});}
+function saveTodos(){localStorage.setItem('sarbadipTodos',JSON.stringify(todos));renderTodos();}$('todoForm').onsubmit=e=>{e.preventDefault();const v=$('todoInput').value.trim();if(v){todos.push({text:v,done:false});$('todoInput').value='';saveTodos();}};renderTodos();
+$('notesText').value=localStorage.getItem('sarbadipNotes')||'';$('notesText').addEventListener('input',()=>{localStorage.setItem('sarbadipNotes',$('notesText').value);$('saveState').textContent='Saved';});
+$('format24').onchange=e=>{is24=e.target.checked;tickClock();};$('showSeconds').onchange=e=>{showSeconds=e.target.checked;tickClock();};
+</script>
+</body></html>
